@@ -2,6 +2,10 @@
 
 > One Windows VM and one file share for a small clinic. Daily backups, a second person's approval needed before anyone can delete them, a copy of the VM kept in a second region and tested, and an email when backup activity happens.
 
+
+![Architecture exported from the Azure resource visualizer](images/00-architecture-resource-visualizer.jpg)
+
+
 ![Resource groups: Project_4 in East US and Project_4_DR in West US](images/01-resource-groups-east-and-west.png)
 
 | | |
@@ -36,7 +40,6 @@ A small clinic keeps patient files on an Azure file share and runs one Windows V
 
 Exported from the Azure resource visualizer for `Project_4` after the build.
 
-![Architecture exported from the Azure resource visualizer](images/00-architecture-resource-visualizer.jpg)
 
 The same design, including the West US side, as a simplified diagram:
 
