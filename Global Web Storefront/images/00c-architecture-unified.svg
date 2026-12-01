@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 1090" width="1620" height="1090" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b62c4"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17794a"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8794"/></marker>
+<marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a85a07"/></marker>
+</defs>
+<rect width="1620" height="1090" fill="#f6f8fa"/>
+<text x="24" y="38" font-size="24" fill="#16202b" text-anchor="start" font-weight="700">Project 1: global retailer storefront, unified view</text>
+<text x="24" y="62" font-size="13.5" fill="#566475" text-anchor="start">Front Door (global) → Region A East US (resource group Project_1) with failover to Region B West US 2 (App Service resource group)</text>
+<rect x="20" y="420" width="130" height="100" rx="10" fill="#ffffff" stroke="#7a8794" stroke-width="1.8"/>
+<text x="32" y="442" font-size="15" font-weight="700" fill="#16202b">Customer</text>
+<text x="32" y="467.0" font-size="12.5" fill="#3d4b5c">browser, anywhere</text>
+<text x="32" y="484.0" font-size="12.5" fill="#3d4b5c">HTTP or HTTPS</text>
+<path d="M152 470 H200" fill="none" stroke="#0b62c4" stroke-width="2.6" marker-end="url(#a)"/>
+<rect x="190" y="100" width="290" height="900" rx="10" fill="#e3effc" stroke="#0b62c4" stroke-width="1.8"/>
+<text x="204" y="124" font-size="13" fill="#0b62c4" text-anchor="start" font-weight="700">AZURE FRONT DOOR PREMIUM  afd-p1</text>
+<text x="204" y="142" font-size="12" fill="#566475" text-anchor="start">global, answers at the nearest edge</text>
+<rect x="206" y="156" width="258" height="92" rx="10" fill="#ffffff" stroke="#c3d3e6" stroke-width="1.8"/>
+<text x="218" y="178" font-size="15" font-weight="700" fill="#16202b">1  Endpoint  ep-p1</text>
+<text x="218" y="203.0" font-size="12.5" fill="#3d4b5c">ep-p1-fgbwdzegbvgrg5at</text>
+<text x="218" y="220.0" font-size="12.5" fill="#3d4b5c">  .z03.azurefd.net</text>
+<text x="218" y="237.0" font-size="12.5" fill="#3d4b5c">the one public address</text>
+<rect x="206" y="262" width="258" height="108" rx="10" fill="#fdf0dc" stroke="#a85a07" stroke-width="1.8"/>
+<text x="218" y="284" font-size="15" font-weight="700" fill="#16202b">2  WAF  wafp1  (R4)</text>
+<text x="218" y="309.0" font-size="12.5" fill="#3d4b5c">linked by security policy</text>
+<text x="218" y="326.0" font-size="12.5" fill="#3d4b5c">secpol-p1 to the endpoint</text>
+<text x="218" y="343.0" font-size="12.5" fill="#3d4b5c">Mode Prevention: attacks get 403</text>
+<text x="218" y="360.0" font-size="12.5" fill="#3d4b5c">Microsoft default rule set</text>
+<rect x="206" y="384" width="258" height="92" rx="10" fill="#ffffff" stroke="#c3d3e6" stroke-width="1.8"/>
+<text x="218" y="406" font-size="15" font-weight="700" fill="#16202b">3  Route  route-p1</text>
+<text x="218" y="431.0" font-size="12.5" fill="#3d4b5c">pattern /*  (all paths)</text>
+<text x="218" y="448.0" font-size="12.5" fill="#3d4b5c">forwards over HTTP only</text>
+<text x="218" y="465.0" font-size="12.5" fill="#3d4b5c">caching off</text>
+<rect x="206" y="490" width="258" height="230" rx="10" fill="#ffffff" stroke="#c3d3e6" stroke-width="1.8"/>
+<text x="218" y="512" font-size="15" font-weight="700" fill="#16202b">4  Origin group  og-p1  (R5)</text>
+<text x="218" y="536.5" font-size="12" fill="#3d4b5c">probe: GET /checkout/ every 30 s</text>
+<text x="218" y="553.0" font-size="12" fill="#3d4b5c">healthy = 3 of last 4 probes pass</text>
+<text x="218" y="569.5" font-size="12" fill="#3d4b5c"></text>
+<text x="218" y="586.0" font-size="12" fill="#3d4b5c">Origin 1, priority 1:</text>
+<text x="218" y="602.5" font-size="12" fill="#3d4b5c">  Application Gateway 48.217.19.131</text>
+<text x="218" y="619.0" font-size="12" fill="#3d4b5c">Origin 2, priority 2:</text>
+<text x="218" y="635.5" font-size="12" fill="#3d4b5c">  App Service, West US 2</text>
+<text x="218" y="652.0" font-size="12" fill="#3d4b5c"></text>
+<text x="218" y="668.5" font-size="12" fill="#3d4b5c">Lowest priority number wins</text>
+<rect x="206" y="740" width="258" height="110" rx="10" fill="#ffffff" stroke="#c3d3e6" stroke-width="1.8"/>
+<text x="218" y="762" font-size="13.5" font-weight="700" fill="#16202b">Why HTTP only?</text>
+<text x="218" y="786.5" font-size="12" fill="#3d4b5c">The gateway has no certificate</text>
+<text x="218" y="803.0" font-size="12" fill="#3d4b5c">and listens on port 80 only.</text>
+<text x="218" y="819.5" font-size="12" fill="#3d4b5c">Customers still use HTTPS to</text>
+<text x="218" y="836.0" font-size="12" fill="#3d4b5c">Front Door.</text>
+<rect x="206" y="866" width="258" height="120" rx="10" fill="#ffffff" stroke="#c3d3e6" stroke-width="1.8"/>
+<text x="218" y="888" font-size="13.5" font-weight="700" fill="#16202b">Notes</text>
+<text x="218" y="912.5" font-size="12" fill="#3d4b5c">Config changes take 10-15 min.</text>
+<text x="218" y="929.0" font-size="12" fill="#3d4b5c">Only the probe path is checked</text>
+<text x="218" y="945.5" font-size="12" fill="#3d4b5c">for health; Front Door does not</text>
+<text x="218" y="962.0" font-size="12" fill="#3d4b5c">do the path split (gateway does).</text>
+<rect x="520" y="100" width="800" height="900" rx="10" fill="#eef6f0" stroke="#17794a" stroke-width="1.8"/>
+<text x="536" y="124" font-size="13" fill="#17794a" text-anchor="start" font-weight="700">REGION A  EAST US   (resource group Project_1)   vnet-p1  10.0.0.0/16</text>
+<rect x="540" y="140" width="370" height="130" rx="10" fill="#ffffff" stroke="#17794a" stroke-width="1.8"/>
+<text x="552" y="162" font-size="15" font-weight="700" fill="#16202b">Application Gateway  agw-p1</text>
+<text x="552" y="187.0" font-size="12.5" fill="#3d4b5c">snet-appGw 10.0.1.0/24, nsg-appGW</text>
+<text x="552" y="204.0" font-size="12.5" fill="#3d4b5c">public IP pip-agw 48.217.19.131</text>
+<text x="552" y="221.0" font-size="12.5" fill="#3d4b5c">/images/* → bpool-images</text>
+<text x="552" y="238.0" font-size="12.5" fill="#3d4b5c">/checkout/* → bpool-checkout</text>
+<text x="552" y="255.0" font-size="12.5" fill="#3d4b5c">default (/ and the rest) → checkout</text>
+<rect x="930" y="140" width="370" height="130" rx="10" fill="#ffffff" stroke="#7a8794" stroke-width="1.8"/>
+<text x="942" y="162" font-size="15" font-weight="700" fill="#16202b">Bastion  vnet-p1-Bastion</text>
+<text x="942" y="187.0" font-size="12.5" fill="#3d4b5c">AzureBastionSubnet 10.0.4.0/26</text>
+<text x="942" y="204.0" font-size="12.5" fill="#3d4b5c">admin SSH to VMs over a private</text>
+<text x="942" y="221.0" font-size="12.5" fill="#3d4b5c">connection, so no VM needs a</text>
+<text x="942" y="238.0" font-size="12.5" fill="#3d4b5c">public IP or open SSH port (R6)</text>
+<rect x="540" y="300" width="760" height="300" rx="10" fill="#ffffff" stroke="#c3d3e6" stroke-width="1.8"/>
+<text x="554" y="322" font-size="13" fill="#16202b" text-anchor="start" font-weight="700">snet-web  10.0.2.0/24   nsg-web   (no public IPs on any VM, R6)</text>
+<rect x="556" y="336" width="340" height="150" rx="10" fill="#e2f4ea" stroke="#17794a" stroke-width="1.8"/>
+<text x="568" y="358" font-size="15" font-weight="700" fill="#16202b">vmss-p1-images  (R1, R3)</text>
+<text x="568" y="383.0" font-size="12.5" fill="#3d4b5c">Flexible scale set, 2 VMs</text>
+<text x="568" y="400.0" font-size="12.5" fill="#3d4b5c">D2s_v6, zones 1 and 2</text>
+<text x="568" y="417.0" font-size="12.5" fill="#3d4b5c">nginx, answers "IMAGES pool"</text>
+<text x="568" y="434.0" font-size="12.5" fill="#3d4b5c">autoscale min 2, max 4</text>
+<text x="568" y="451.0" font-size="12.5" fill="#3d4b5c">(scale out at CPU &gt; 70%)</text>
+<rect x="944" y="336" width="340" height="150" rx="10" fill="#e2f4ea" stroke="#17794a" stroke-width="1.8"/>
+<text x="956" y="358" font-size="15" font-weight="700" fill="#16202b">vmss-p1-checkout  (R1, R3)</text>
+<text x="956" y="383.0" font-size="12.5" fill="#3d4b5c">Flexible scale set, 2 VMs</text>
+<text x="956" y="400.0" font-size="12.5" fill="#3d4b5c">D2s_v6, zones 1 and 2</text>
+<text x="956" y="417.0" font-size="12.5" fill="#3d4b5c">nginx, answers "CHECKOUT pool"</text>
+<text x="956" y="434.0" font-size="12.5" fill="#3d4b5c">autoscale min 2, max 4</text>
+<text x="956" y="451.0" font-size="12.5" fill="#3d4b5c">(scale out at CPU &gt; 70%)</text>
+<rect x="556" y="504" width="728" height="80" rx="10" fill="#ffffff" stroke="#7a8794" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="568" y="526" font-size="14" font-weight="700" fill="#16202b">NAT gateway  nat-p1  +  public IP pip-nat-p1</text>
+<text x="568" y="551.0" font-size="12.5" fill="#3d4b5c">Outbound only: lets private VMs reach the internet (e.g. to install nginx).</text>
+<text x="568" y="568.0" font-size="12.5" fill="#3d4b5c">Nothing from the internet can come in through it.</text>
+<rect x="540" y="640" width="760" height="170" rx="10" fill="#ffffff" stroke="#c3d3e6" stroke-width="1.8"/>
+<text x="554" y="662" font-size="13" fill="#16202b" text-anchor="start" font-weight="700">snet-api  10.0.3.0/24   nsg-api</text>
+<rect x="556" y="676" width="350" height="120" rx="10" fill="#e3effc" stroke="#0b62c4" stroke-width="1.8"/>
+<text x="568" y="698" font-size="15" font-weight="700" fill="#16202b">Internal load balancer  ilb-p1-api</text>
+<text x="568" y="723.0" font-size="12.5" fill="#3d4b5c">private IP 10.0.3.10, TCP 8080</text>
+<text x="568" y="740.0" font-size="12.5" fill="#3d4b5c">layer 4, no public face</text>
+<text x="568" y="757.0" font-size="12.5" fill="#3d4b5c">health probe TCP 8080</text>
+<text x="568" y="774.0" font-size="12.5" fill="#3d4b5c">one stable address for the API tier</text>
+<rect x="950" y="676" width="334" height="120" rx="10" fill="#e3effc" stroke="#0b62c4" stroke-width="1.8"/>
+<text x="962" y="698" font-size="15" font-weight="700" fill="#16202b">API VM  vm-p1-api1</text>
+<text x="962" y="723.0" font-size="12.5" fill="#3d4b5c">private IP 10.0.3.4</text>
+<text x="962" y="740.0" font-size="12.5" fill="#3d4b5c">nginx on port 8080</text>
+<text x="962" y="757.0" font-size="12.5" fill="#3d4b5c">no public IP, reached via Bastion</text>
+<text x="962" y="774.0" font-size="12.5" fill="#3d4b5c">(web pages do not call it yet)</text>
+<rect x="540" y="840" width="760" height="130" rx="10" fill="#ffffff" stroke="#c3d3e6" stroke-width="1.8"/>
+<text x="552" y="862" font-size="14.5" font-weight="700" fill="#16202b">Storage account  p1image9087567  (R8)</text>
+<text x="552" y="887.0" font-size="12.5" fill="#3d4b5c">Blob container "images". Lifecycle rule: Cool tier after 20 days, meant for the images container.</text>
+<text x="552" y="904.0" font-size="12.5" fill="#3d4b5c">As built the rule prefix was /images, which matches nothing; it should be images/ (see README).</text>
+<text x="552" y="921.0" font-size="12.5" fill="#3d4b5c">Not part of the request path: the web pages do not read from it.</text>
+<rect x="1350" y="100" width="250" height="900" rx="10" fill="#fdf6ec" stroke="#a85a07" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="1364" y="124" font-size="13" fill="#a85a07" text-anchor="start" font-weight="700">REGION B  WEST US 2</text>
+<text x="1364" y="142" font-size="12" fill="#566475" text-anchor="start">(resource group Project_1_B)</text>
+<rect x="1366" y="156" width="218" height="116" rx="10" fill="#ffffff" stroke="#c9b89c" stroke-width="1.8"/>
+<text x="1378" y="178" font-size="14" font-weight="700" fill="#16202b">asp-p1-b  (plan)</text>
+<text x="1378" y="202.5" font-size="12" fill="#3d4b5c">App Service plan, P0V4.</text>
+<text x="1378" y="219.0" font-size="12" fill="#3d4b5c">The compute everything</text>
+<text x="1378" y="235.5" font-size="12" fill="#3d4b5c">below runs on; this is the</text>
+<text x="1378" y="252.0" font-size="12" fill="#3d4b5c">part that bills.</text>
+<rect x="1366" y="288" width="218" height="138" rx="10" fill="#ffffff" stroke="#a85a07" stroke-width="1.8"/>
+<text x="1378" y="310" font-size="14" font-weight="700" fill="#16202b">app-p1-b-9989</text>
+<text x="1378" y="334.5" font-size="12" fill="#3d4b5c">Production app: serves the</text>
+<text x="1378" y="351.0" font-size="12" fill="#3d4b5c">"Region B production" page.</text>
+<text x="1378" y="367.5" font-size="12" fill="#3d4b5c">Origin 2 (priority 2) in</text>
+<text x="1378" y="384.0" font-size="12" fill="#3d4b5c">Front Door. HTTPS Only OFF</text>
+<text x="1378" y="400.5" font-size="12" fill="#3d4b5c">so the HTTP probe gets 200.</text>
+<rect x="1366" y="442" width="218" height="128" rx="10" fill="#ffffff" stroke="#c9b89c" stroke-width="1.8"/>
+<text x="1378" y="464" font-size="14" font-weight="700" fill="#16202b">slot  staging  (R2)</text>
+<text x="1378" y="488.5" font-size="12" fill="#3d4b5c">New release goes here first.</text>
+<text x="1378" y="505.0" font-size="12" fill="#3d4b5c">Swap = go live with no</text>
+<text x="1378" y="521.5" font-size="12" fill="#3d4b5c">downtime; swap again =</text>
+<text x="1378" y="538.0" font-size="12" fill="#3d4b5c">rollback in under a minute.</text>
+<rect x="1366" y="586" width="218" height="90" rx="10" fill="#ffffff" stroke="#c9b89c" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="1378" y="608" font-size="13.5" font-weight="700" fill="#16202b">Application Insights</text>
+<text x="1378" y="632.5" font-size="12" fill="#3d4b5c">Auto-created monitoring</text>
+<text x="1378" y="649.0" font-size="12" fill="#3d4b5c">for the web app.</text>
+<rect x="1366" y="692" width="218" height="100" rx="10" fill="#ffffff" stroke="#c9b89c" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="1378" y="714" font-size="13.5" font-weight="700" fill="#16202b">Auto-created by Azure</text>
+<text x="1378" y="738.5" font-size="12" fill="#3d4b5c">FailureAnomalies alert rule</text>
+<text x="1378" y="755.0" font-size="12" fill="#3d4b5c">and SmartDetection action</text>
+<text x="1378" y="771.5" font-size="12" fill="#3d4b5c">group (not our R7 alerts).</text>
+<rect x="1366" y="808" width="218" height="172" rx="10" fill="#ffffff" stroke="#c9b89c" stroke-width="1.8"/>
+<text x="1378" y="830" font-size="13.5" font-weight="700" fill="#16202b">Why a second region?</text>
+<text x="1378" y="854.5" font-size="12" fill="#3d4b5c">If all of East US fails,</text>
+<text x="1378" y="871.0" font-size="12" fill="#3d4b5c">Front Door's probes fail and</text>
+<text x="1378" y="887.5" font-size="12" fill="#3d4b5c">new requests go here.</text>
+<text x="1378" y="904.0" font-size="12" fill="#3d4b5c">It serves only the root page,</text>
+<text x="1378" y="920.5" font-size="12" fill="#3d4b5c">so /checkout/ gives a 404</text>
+<text x="1378" y="937.0" font-size="12" fill="#3d4b5c">during failover.</text>
+<path d="M464 604 H500 V205 H538" fill="none" stroke="#17794a" stroke-width="3.4" marker-end="url(#g)"/>
+<text transform="translate(512,520) rotate(-90)" font-size="12.5" font-weight="700" fill="#17794a">priority 1: normal path</text>
+<path d="M640 270 V298" fill="none" stroke="#0b62c4" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="656" y="288" font-size="12" fill="#3d4b5c" text-anchor="start">/images/*</text>
+<path d="M1000 270 V298" fill="none" stroke="#0b62c4" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="1016" y="288" font-size="12" fill="#3d4b5c" text-anchor="start">/checkout/* and /</text>
+<path d="M720 600 V638" fill="none" stroke="#7a8794" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#m)"/>
+<text x="738" y="624" font-size="12" fill="#566475" text-anchor="start">web tier would call the API</text>
+<path d="M906 736 H948" fill="none" stroke="#0b62c4" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M1250 270 V298" fill="none" stroke="#7a8794" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#m)"/>
+<text x="1240" y="288" font-size="12" fill="#566475" text-anchor="end">SSH (admin)</text>
+<path d="M330 1000 V1050 H1475 V1002" fill="none" stroke="#a85a07" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#w)"/>
+<text x="900" y="1042" font-size="13" fill="#a85a07" text-anchor="middle" font-weight="700">failover (priority 2): used only when Region A is unhealthy</text>
+<text x="24" y="1080" font-size="12" fill="#566475" text-anchor="start">Solid green = normal path. Dashed orange = failover. Dashed grey = admin or optional path. R1 to R9 refer to the project requirements.</text>
+</svg>
